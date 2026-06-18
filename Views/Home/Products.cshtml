@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "المنتجات";
+}
+
+<div class="container mt-5" dir="rtl">
+    <h1 class="alert alert-success text-center mb-4">المنتجات</h1>
+    <div class="container my-4" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form asp-controller="Home" asp-action="Products" method="get" class="d-flex justify-content-center align-items-center gap-2 mb-4">
+    
+    <div class="input-group" style="max-width: 400px;">
+        <input type="text" name="SEarchTerm" class="form-control" placeholder="هاتف، لابتوب..." value="@ViewBag.CurrentSearch" style="border-radius: 0 10px 10px 0;" />
+        <span class="input-group-text bg-white" style="border-radius: 10px 0 0 10px;">
+            <i class="bi bi-search text-muted"></i>
+        </span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary px-4 fw-bold" style="border-radius: 10px; height: 38px;">بحث</button>
+
+    @if (!string.IsNullOrEmpty(ViewBag.CurrentSearch))
+    {
+        <a asp-controller="Home" asp-action="Products" class="btn btn-outline-secondary px-4 fw-bold d-flex align-items-center justify-content-center" style="border-radius: 10px; height: 38px;">إلغاء</a>
+    }
+</form>
+        </div>
+    </div>
+</div>
+    
+    <div class="row row-cols-1 row-cols-md-4 g-4 px-3">
+@foreach (var item in ViewBag.allProducts)        {
+            <div class="col">
+                <div class="card h-100 text-center border-light shadow-sm p-3" style="border-radius: 12px;">
+                    <div class="d-flex align-items-center justify-content-center mb-3" style="height: 180px;">
+                        <img src="~/Image/@item.Image" class="img-fluid rounded" style="max-height: 100%; object-fit: contain;">
+                    </div>
+                    <div class="card-body p-0 d-flex flex-column justify-content-end">
+                        <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">@item.Name</h5>
+                        <p class="text-muted mb-3" style="font-size: 0.9rem;">السعر: @item.Price ريال</p>
+                        <div class="d-flex justify-content-center">
+                            <a href="~/Home/Details?name=@item.Name&price=@item.Price&image=@item.Image" class="btn btn-primary py-1 px-3">تفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

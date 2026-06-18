@@ -1,0 +1,68 @@
+@{
+    var productName = ViewData["ProductName"] as string;
+    var productPrice = ViewData["ProductPrice"] as string;
+    var productImage = ViewData["ProductImage"] as string;
+    ViewData["Title"] = "تفاصيل المنتج - " + productName;
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<div class="container my-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-11 col-lg-10">
+            
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb bg-transparent p-0 m-0">
+                    <li class="breadcrumb-item"><a href="/Home/Products" class="text-decoration-none">المنتجات</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">تفاصيل المنتج</li>
+                </ol>
+            </nav>
+
+            <div class="card shadow-sm border-0 p-4 p-md-5" style="border-radius: 20px; background-color: #fff;">
+                <div class="d-flex flex-column flex-md-row align-items-center gap-5">
+                    
+                    <div class="text-center flex-shrink-0" style="width: 100%; max-width: 380px;">
+                        <div class="p-3 bg-light rounded-4 d-flex align-items-center justify-content-center" style="height: 380px;">
+                            @if (!string.IsNullOrEmpty(productImage))
+                            {
+                                <img src="~/Image/@productImage" alt="@productName" class="img-fluid" style="max-height: 100%; object-fit: contain; border-radius: 12px;" />
+                            }
+                            else
+                            {
+                                <i class="bi bi-box-seam text-secondary" style="font-size: 5rem;"></i>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="flex-grow-1 text-right w-100" style="text-align: right;">
+                        <span class="badge bg-primary px-3 py-2 rounded-pill mb-3" style="font-size: 0.85rem;">متوفر في تيك رهف</span>
+                        
+                        <h1 class="fw-bold text-dark mb-2" style="font-size: 2.2rem;">@productName</h1>
+                        
+                        <div class="d-flex align-items-center gap-2 mb-4">
+                            <h2 class="text-success fw-bold m-0" style="font-size: 2rem;">@productPrice</h2>
+                            <span class="text-success fw-semibold">ريال سعودي</span>
+                        </div>
+                        
+                        <p class="text-secondary lh-lg mb-4" style="font-size: 1.05rem;">
+                            هذا المنتج الأصلي متوفر الآن لدى متجرنا بأفضل المواصفات والأسعار الحصرية الموضحة أعلاه. يمكنك الاستفسار عن تفاصيل الشحن والميزات الإضافية عبر التواصل مع الدعم الفني للمتجر.
+                        </p>
+
+                        <hr class="my-4" style="border-color: #eee;">
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn btn-primary btn-lg px-5 py-3 fw-bold d-flex align-items-center gap-2" style="border-radius: 12px; background-color: #007bff; border: none;">
+                                <i class="bi bi-cart-plus fs-5"></i> إضافة للسلة
+                            </button>
+                            <a href="/Home/Products" class="btn btn-outline-secondary btn-lg px-4 py-3 fw-semibold d-flex align-items-center gap-2" style="border-radius: 12px;">
+                                <i class="bi bi-arrow-right"></i> العودة للمنتجات
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
