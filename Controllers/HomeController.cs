@@ -23,8 +23,6 @@ namespace phone.Controllers
 public IActionResult Index()
 {
    
-
-    
     
     ViewData["Categories"] = _categories;
 
